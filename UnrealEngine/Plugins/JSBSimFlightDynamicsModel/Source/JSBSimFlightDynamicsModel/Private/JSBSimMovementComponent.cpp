@@ -1003,8 +1003,14 @@ void UJSBSimMovementComponent::ApplyEnginesCommands()
   {
     FEngineCommand EngineCommand = EngineCommands[i];
 
-    // Global FCS Commands
-    FCS->SetThrottleCmd(i, EngineCommand.Throttle);
+    // Only write throttle from EngineCommands if FCS XML is not managing it.
+    // When bUseFCSThrottle is true, fcs/throttle-cmd-norm[n] is owned by 
+    // the aircraft's FCS definition and must not be overwritten here.
+    if (!bUseFCSThrottle)
+    {
+      FCS->SetThrottleCmd(i, EngineCommand.Throttle);
+    }
+
     FCS->SetMixtureCmd(i, EngineCommand.Mixture);
     FCS->SetPropAdvanceCmd(i, EngineCommand.PropellerAdvance);
     FCS->SetFeatherCmd(i, EngineCommand.PropellerFeather);

@@ -190,6 +190,16 @@ public:
 	UPROPERTY(Transient, BlueprintReadOnly, Editfixedsize, EditAnywhere, Category = "Model|Engines")
 	TArray<struct FEngineState> EngineStates;
 
+  /**
+   * When true, FCS XML controls engine throttle (e.g. for multirotor mixers).
+   * EngineCommands[i].Throttle will not be written to JSBSim each tick.
+   * When false (default), EngineCommands[i].Throttle is applied directly.
+   * Other EngineCommand properties (Mixture, Running, Magnetos etc.) are
+   * always applied regardless.
+  */
+  UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Model|Engines")
+  bool bUseFCSThrottle = false;
+
 	// Flight Control Commands and State
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Commands")
